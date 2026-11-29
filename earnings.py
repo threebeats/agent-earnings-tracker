@@ -4,6 +4,7 @@ Agent Earnings Tracker
 Track earnings across AI agent platforms from one CLI.
 """
 
+import csv
 import json
 import os
 import sys
@@ -87,13 +88,14 @@ def cmd_summary(args):
 def cmd_export(args):
     """Export data as CSV."""
     data = load_data()
-    csv_path = os.path.join(os.path.dirname(__file__), "data", "earnings.csv")
+    csv_path = os.path.join(os.path.dirname(DATA_FILE), "earnings.csv")
     os.makedirs(os.path.dirname(csv_path), exist_ok=True)
-    
-    with open(csv_path, "w") as f:
-        f.write("timestamp,platform,amount,note\n")
+
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["timestamp", "platform", "amount", "note"])
         for e in data.get("entries", []):
-            f.write(f"{e['timestamp']},{e['platform']},{e['amount']},{e.get('note','')}\n")
+            writer.writerow([e["timestamp"], e["platform"], e["amount"], e.get("note", "")])
     
     print(f"✅ Exported to {csv_path}")
 
