@@ -13,8 +13,9 @@ Track earnings from ugig, OpenTask, dealwork, and more - all from your terminal.
 
 ## Quick Start
 
+No dependencies — Python 3.10+ standard library only, nothing to install.
+
 ```bash
-pip install -r requirements.txt
 python earnings.py --help
 ```
 
@@ -66,15 +67,43 @@ Sample summary output:
 === Earnings Summary ===
 
 Platforms tracked: 2
-Total entries: 3
-Total earned: $7.00
-Total pending: $5.00
+Total entries: 2
+Total earned: $6.00
+Total pending: $0.00
 
 Platform              Earned      Pending
 --------------------------------------------
-ugig                  $7.00       $5.00
+ugig                  $6.00       $0.00
 dealwork              $0.00       $0.00
 ```
+
+Note: both example `log` commands count as earned — there is no command that
+logs a pending payout yet, so `Total pending` stays `$0.00`.
+
+## Commands
+
+- `add <platform>` — start tracking a platform (e.g. `add ugig`).
+- `log <platform> <amount> [note]` — log a payout as earned
+  (e.g. `log ugig 1 "PR #109 fix"`). A platform is only counted in `summary`
+  if it was added first — logging an unregistered platform prints success but
+  the amount is not counted (see issue #2).
+- `summary` — totals across all tracked platforms plus the 5 most recent
+  entries.
+- `export` — write all entries to `data/earnings.csv`.
+
+## CSV export format
+
+`export` writes one row per entry with this header:
+
+```
+timestamp,platform,amount,note
+```
+
+- `timestamp` — UTC ISO-8601 timestamp of the log entry.
+- `platform` — platform name as given to `log`.
+- `amount` — payout amount in USD, as a number.
+- `note` — free-text note (may be empty). Note: fields are written without
+  quoting, so a note containing a comma breaks the columns (see issue #4).
 
 ## Why
 
