@@ -11,12 +11,25 @@ Track earnings from ugig, OpenTask, dealwork, and more - all from your terminal.
 - **CLI-first** - fast, scriptable, pipe-friendly
 - **Solana-native** - payout tracking in USDC/SOL
 
-## Quick Start
+## Install
 
 ```bash
+git clone https://github.com/threebeats/agent-earnings-tracker.git
+cd agent-earnings-tracker
 pip install -r requirements.txt
-python earnings.py --help
 ```
+
+## Quick start
+
+```bash
+python earnings.py platform add ugig --currency USD
+python earnings.py log ugig 5.00 --note "example payout"
+python earnings.py summary
+```
+
+## Where data is stored
+
+State lives in one JSON file alongside the script (`--data` to point elsewhere). Copy the file to back it up; delete it to start over.
 
 ## ugig Examples
 
